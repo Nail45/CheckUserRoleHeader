@@ -18,17 +18,14 @@ class CheckUserRoleHeader
     {
         $role = $request->header('X-User-Role');
 
-        // Объединенная проверка роли
         if (!in_array($role, ['admin', 'user'], true)) {
             return response('Forbidden', 403);
         }
 
-        // Админы проходят сразу
         if ($role === 'admin') {
             return $next($request);
         }
 
-        // Для user проверяем время одним условием
         $now = now();
 
         $isWorkingHours = $now->isWeekday() &&
